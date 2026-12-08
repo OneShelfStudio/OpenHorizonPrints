@@ -933,10 +933,10 @@ export default function StorefrontClient({
               <p className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-[#7B4B94]" />
                 <a
-                  href="mailto:alaina.bedisee22@gmail.com"
+                  href="mailto:support@openhorizonprints.com"
                   className="underline decoration-[#7B4B94]/40 hover:text-[#7B4B94]"
                 >
-                  alaina.bedisee22@gmail.com
+                  support@openhorizonprints.com
                 </a>
               </p>
               <p>

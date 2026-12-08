@@ -167,7 +167,7 @@ export async function POST(req: NextRequest) {
         enabled: true,
         invoice_data: {
           description: "Open Horizon Prints (openhorizonprints.com) | Owned by Alaina Bedisee",
-          footer: "Open Horizon Prints | alaina.bedisee22@gmail.com | Built by Digital Dads LLC",
+          footer: "Open Horizon Prints | support@openhorizonprints.com | Built by Digital Dads LLC",
         },
       },
       payment_intent_data: {
@@ -186,7 +186,7 @@ export async function POST(req: NextRequest) {
       metadata: {
         site: "openhorizonprints.com",
         owner: "Alaina Bedisee",
-        owner_email: "alaina.bedisee22@gmail.com",
+        owner_email: "support@openhorizonprints.com",
         built_by: "Digital Dads LLC",
         has_physical: hasPhysical ? "true" : "false",
         digital_slugs: Array.from(digitalSlugs).join(",").slice(0, 490),

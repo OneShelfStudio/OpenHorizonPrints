@@ -121,7 +121,7 @@ export default async function SuccessPage({
             Return to Open Horizon Prints
           </Link>
           <span className="text-xs text-slate-muted">
-            Questions? Contact alaina.bedisee22@gmail.com
+            Questions? Contact support@openhorizonprints.com
           </span>
         </div>
       </div>

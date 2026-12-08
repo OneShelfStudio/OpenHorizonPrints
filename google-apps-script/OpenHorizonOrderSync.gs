@@ -1,6 +1,6 @@
 /**
  * Open Horizon Prints — Order Tracking & Automated Customer Email Sync
- * Owner: Alaina Bedisee (alaina.bedisee22@gmail.com)
+ * Owner: Alaina Bedisee (support@openhorizonprints.com)
  * Built by: Digital Dads LLC
  *
  * Setup:
@@ -106,7 +106,7 @@ function sendCustomerOrderEmail(order, siteUrl) {
         order.id +
         "\n\n"
       : "") +
-    "Questions? Reply directly to this email (alaina.bedisee22@gmail.com).\n\n" +
+    "Questions? Reply directly to this email (support@openhorizonprints.com).\n\n" +
     "Warmly,\n" +
     "Alaina Bedisee\n" +
     "Open Horizon Prints\n" +
@@ -114,7 +114,7 @@ function sendCustomerOrderEmail(order, siteUrl) {
 
   MailApp.sendEmail({
     to: order.customerEmail,
-    replyTo: "alaina.bedisee22@gmail.com",
+    replyTo: "support@openhorizonprints.com",
     subject: subject,
     body: body,
   });
