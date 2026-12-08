@@ -88,7 +88,13 @@ const MOODS: Array<"All" | MoodTag> = [
   "City & Coast",
 ];
 
-export default function StorefrontClient() {
+export default function StorefrontClient({
+  initialPhotos,
+}: {
+  initialPhotos?: SkylinePhoto[];
+}) {
+  const catalogPhotos =
+    initialPhotos && initialPhotos.length > 0 ? initialPhotos : SKYLINE_PHOTOS;
   const [selectedMood, setSelectedMood] = useState<"All" | MoodTag>("All");
   const [activePhoto, setActivePhoto] = useState<SkylinePhoto | null>(null);
   const [modalFormat, setModalFormat] = useState<"puzzle" | "digital">("puzzle");
@@ -117,9 +123,9 @@ export default function StorefrontClient() {
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   const filteredPhotos = useMemo(() => {
-    if (selectedMood === "All") return SKYLINE_PHOTOS;
-    return SKYLINE_PHOTOS.filter((p) => p.mood === selectedMood);
-  }, [selectedMood]);
+    if (selectedMood === "All") return catalogPhotos;
+    return catalogPhotos.filter((p) => p.mood === selectedMood);
+  }, [catalogPhotos, selectedMood]);
 
   const cartCount = useMemo(
     () => cart.reduce((sum, item) => sum + item.quantity, 0),
@@ -313,8 +319,8 @@ export default function StorefrontClient() {
     }
   }
 
-  const featuredPrimary = SKYLINE_PHOTOS[0];
-  const featuredSecondary = SKYLINE_PHOTOS[1];
+  const featuredPrimary = catalogPhotos[0] || SKYLINE_PHOTOS[0];
+  const featuredSecondary = catalogPhotos[1] || SKYLINE_PHOTOS[1];
 
   return (
     <div className="min-h-screen bg-cream text-slate-horizon overflow-x-hidden">
@@ -387,7 +393,7 @@ export default function StorefrontClient() {
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-muted md:text-lg">
               Original sunset, coastal, and city-skyline photographs from{" "}
               <strong className="font-semibold text-slate-horizon">
-                Massachusetts and Barbados
+                Massachusetts, Barbados, and London
               </strong>
               , printed in the USA on{" "}
               <strong className="font-semibold text-slate-horizon">
@@ -421,9 +427,9 @@ export default function StorefrontClient() {
             <div className="mt-10 grid grid-cols-3 gap-4 border-t border-sand-deep/80 pt-6 text-xs text-slate-muted sm:max-w-md">
               <div>
                 <p className="font-serif text-lg font-semibold text-slate-horizon">
-                  16 Horizons
+                  {catalogPhotos.length} Horizons
                 </p>
-                <p>Barbados &amp; New England</p>
+                <p>Barbados, US &amp; London</p>
               </div>
               <div>
                 <p className="font-serif text-lg font-semibold text-slate-horizon">
@@ -865,10 +871,11 @@ export default function StorefrontClient() {
               Open Horizon Prints started with{" "}
               <strong className="text-slate-horizon">Alaina Bedisee</strong>{" "}
               and a camera roll full of skies. Whether she was crossing the
-              Charles River in Boston, watching dusk settle behind pine trees in
-              Massachusetts, or stepping outside at 5:30 AM and 6:00 PM in
-              Barbados, Alaina has always been the person who stops mid-walk
-              because the clouds turned violet, coral, or gold.
+              Charles River in Boston, sailing past the Thames in London,
+              watching dusk settle behind pine trees in Massachusetts, or
+              stepping outside at 5:30 AM and 6:00 PM in Barbados, Alaina has
+              always been the person who stops mid-walk because the clouds
+              turned violet, coral, or gold.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-slate-muted md:text-base">
               Built alongside{" "}

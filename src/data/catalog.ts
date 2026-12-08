@@ -494,6 +494,18 @@ export const SKYLINE_PHOTOS: SkylinePhoto[] = [
     dimensions: "3024 × 4032 px",
     palette: ["#879BAE", "#B8C6D4", "#24313D"],
   },
+  {
+    slug: "thames-shard-london",
+    title: "Thames & The Shard Skyline",
+    subtitle: "Glass towers and river cruiser along the Thames in London",
+    location: "London, United Kingdom",
+    mood: "City & Coast",
+    orientation: "portrait",
+    image: "/images/skyline/thames-shard-london.webp",
+    masterFile: "thames-shard-london.jpg",
+    dimensions: "1960 × 4032 px",
+    palette: ["#5B7394", "#9FB2C9", "#243040"],
+  },
 ];
 
 export const DIGITAL_BUNDLES: DigitalBundle[] = [
