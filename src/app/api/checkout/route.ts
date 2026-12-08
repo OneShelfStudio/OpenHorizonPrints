@@ -3,10 +3,9 @@ import Stripe from "stripe";
 import {
   DIGITAL_PRINT_PRICE_CENTS,
   PUZZLE_TIERS,
-  getBundleById,
   getLifestyleProductById,
-  getPhotoBySlug,
 } from "@/data/catalog";
+import { fetchLiveBundles, fetchLivePhotos } from "@/lib/sanityCatalog";
 
 interface CartItemPayload {
   kind: "puzzle" | "digital" | "bundle" | "lifestyle";
@@ -44,6 +43,13 @@ export async function POST(req: NextRequest) {
       req.headers.get("origin") ||
       "http://localhost:3000";
 
+    const [livePhotos, liveBundles] = await Promise.all([
+      fetchLivePhotos(false),
+      fetchLiveBundles(false),
+    ]);
+    const findPhoto = (slug: string) => livePhotos.find((p) => p.slug === slug);
+    const findBundle = (id: string) => liveBundles.find((b) => b.id === id);
+
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
     const printifyItems: Array<{
       blueprintId: number;
@@ -59,7 +65,7 @@ export async function POST(req: NextRequest) {
       const qty = Math.max(1, Math.min(20, Math.floor(item.quantity || 1)));
 
       if (item.kind === "puzzle" && item.slug && item.tierId) {
-        const photo = getPhotoBySlug(item.slug);
+        const photo = findPhoto(item.slug);
         const tier = PUZZLE_TIERS.find((t) => t.id === item.tierId);
         if (!photo || !tier) continue;
 
@@ -91,7 +97,7 @@ export async function POST(req: NextRequest) {
       } else if (item.kind === "lifestyle" && item.productId && item.variantId) {
         const product = getLifestyleProductById(item.productId);
         const variant = product?.variants.find((v) => v.id === item.variantId);
-        const photo = getPhotoBySlug(item.slug || product?.defaultPhotoSlug || "");
+        const photo = findPhoto(item.slug || product?.defaultPhotoSlug || "");
         if (!product || !variant || !photo) continue;
 
         hasPhysical = true;
@@ -119,7 +125,7 @@ export async function POST(req: NextRequest) {
           },
         });
       } else if (item.kind === "digital" && item.slug) {
-        const photo = getPhotoBySlug(item.slug);
+        const photo = findPhoto(item.slug);
         if (!photo) continue;
 
         digitalSlugs.add(photo.slug);
@@ -135,7 +141,7 @@ export async function POST(req: NextRequest) {
           },
         });
       } else if (item.kind === "bundle" && item.bundleId) {
-        const bundle = getBundleById(item.bundleId);
+        const bundle = findBundle(item.bundleId);
         if (!bundle) continue;
 
         bundle.photoSlugs.forEach((s) => digitalSlugs.add(s));

@@ -295,7 +295,7 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
   },
 ];
 
-export const DIGITAL_PRINT_PRICE_CENTS = 800; // $8.00 single high-res print
+export const DIGITAL_PRINT_PRICE_CENTS = 499; // $4.99 single high-res print
 
 export const SKYLINE_PHOTOS: SkylinePhoto[] = [
   {
@@ -506,6 +506,18 @@ export const SKYLINE_PHOTOS: SkylinePhoto[] = [
     dimensions: "1960 × 4032 px",
     palette: ["#5B7394", "#9FB2C9", "#243040"],
   },
+  {
+    slug: "west-coast-twilight-barbados",
+    title: "West Coast Twilight Sea",
+    subtitle: "Rose and violet sunset reflecting across the calm Caribbean Sea",
+    location: "St. James, Barbados",
+    mood: "City & Coast",
+    orientation: "landscape",
+    image: "/images/skyline/west-coast-twilight-barbados.webp",
+    masterFile: "west-coast-twilight-barbados.jpg",
+    dimensions: "4000 × 3000 px",
+    palette: ["#D46A92", "#5D698E", "#1E2436"],
+  },
 ];
 
 export const DIGITAL_BUNDLES: DigitalBundle[] = [
@@ -514,9 +526,9 @@ export const DIGITAL_BUNDLES: DigitalBundle[] = [
     title: "Sunset & Palms Digital Pack",
     subtitle: "6 High-Res Prints • Instant Download",
     description:
-      "Six warm island twilight photographs featuring palm silhouettes, crimson horizons, and golden dusk.",
-    priceCents: 2900,
-    compareAtCents: 4800,
+      "Six island twilight photographs featuring palm silhouettes, crimson horizons, and golden dusk.",
+    priceCents: 1799,
+    compareAtCents: 2994,
     photoSlugs: [
       "crimson-palm-horizon",
       "magenta-dusk-palms",
@@ -532,9 +544,9 @@ export const DIGITAL_BUNDLES: DigitalBundle[] = [
     title: "Cloudscape & Ember Pack",
     subtitle: "5 High-Res Prints • Instant Download",
     description:
-      "Dramatic sky studies and sunset sky studies in rich amber, violet, and stormfront slate.",
-    priceCents: 2500,
-    compareAtCents: 4000,
+      "Dramatic sky studies in rich amber, violet, coral, and stormfront slate.",
+    priceCents: 1499,
+    compareAtCents: 2495,
     photoSlugs: [
       "ember-sky-mackerel-clouds",
       "twilight-pine-ember",
@@ -542,18 +554,18 @@ export const DIGITAL_BUNDLES: DigitalBundle[] = [
       "violet-cloud-tower",
       "lavender-rose-horizon",
     ],
-    badge: "Save 37%",
+    badge: "Save 40%",
   },
   {
     id: "bundle-complete-skyline-vault",
-    title: "Complete Skyline Vault (All 16)",
-    subtitle: "All 16 High-Res Masters • Instant Download",
+    title: "Complete Skyline Vault (All 18)",
+    subtitle: "All 18 High-Res Masters • Instant Download",
     description:
-      "All 16 Open Horizon Prints photographs in full 300-DPI print resolution for framing, wall art, or screens.",
-    priceCents: 4900,
-    compareAtCents: 12800,
+      "All 18 Open Horizon Prints photographs in full 300-DPI print resolution for framing, wall art, or screens.",
+    priceCents: 2499,
+    compareAtCents: 8982,
     photoSlugs: SKYLINE_PHOTOS.map((p) => p.slug),
-    badge: "Best Value • Save 62%",
+    badge: "Best Value • Save 72%",
   },
 ];
 

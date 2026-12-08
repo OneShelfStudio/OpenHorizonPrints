@@ -1,4 +1,11 @@
-import { SKYLINE_PHOTOS, type MoodTag, type Orientation, type SkylinePhoto } from "@/data/catalog";
+import {
+  DIGITAL_BUNDLES,
+  SKYLINE_PHOTOS,
+  type DigitalBundle,
+  type MoodTag,
+  type Orientation,
+  type SkylinePhoto,
+} from "@/data/catalog";
 
 const PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "c7qc61r2";
 const DATASET = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -10,7 +17,15 @@ export interface SanitySkylineDoc extends SkylinePhoto {
   orderRank?: number;
 }
 
-export async function fetchLivePhotos(includeInactive = false): Promise<SanitySkylineDoc[]> {
+export interface SanityBundleDoc extends DigitalBundle {
+  _id: string;
+  active?: boolean;
+  orderRank?: number;
+}
+
+export async function fetchLivePhotos(
+  includeInactive = false
+): Promise<SanitySkylineDoc[]> {
   try {
     const filter = includeInactive
       ? `*[_type == "skylinePhoto"]`
@@ -47,6 +62,47 @@ export async function fetchLivePhotos(includeInactive = false): Promise<SanitySk
   return SKYLINE_PHOTOS.map((p, idx) => ({
     ...p,
     _id: `skyline-${p.slug}`,
+    active: true,
+    orderRank: idx + 1,
+  }));
+}
+
+export async function fetchLiveBundles(
+  includeInactive = false
+): Promise<SanityBundleDoc[]> {
+  try {
+    const filter = includeInactive
+      ? `*[_type == "digitalBundle"]`
+      : `*[_type == "digitalBundle" && active != false]`;
+    const query = encodeURIComponent(
+      `${filter} | order(orderRank asc, _createdAt desc) {
+        _id,
+        id,
+        title,
+        subtitle,
+        description,
+        priceCents,
+        compareAtCents,
+        photoSlugs,
+        badge,
+        active,
+        orderRank
+      }`
+    );
+
+    const url = `https://${PROJECT_ID}.api.sanity.io/v${API_VERSION}/data/query/${DATASET}?query=${query}`;
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(`Sanity bundle query failed: ${res.status}`);
+    const data = (await res.json()) as { result?: SanityBundleDoc[] };
+    const docs = data.result ?? [];
+    if (docs.length > 0) return docs;
+  } catch (err) {
+    console.error("Sanity fetchLiveBundles fallback:", err);
+  }
+
+  return DIGITAL_BUNDLES.map((b, idx) => ({
+    ...b,
+    _id: b.id,
     active: true,
     orderRank: idx + 1,
   }));
