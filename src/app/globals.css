@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #FAF7F2;
+  --bg-sand: #F3ECE1;
+  --accent-terracotta: #C86D51;
+  --accent-amber: #E5A952;
+  --accent-plum: #7B4B94;
+  --accent-rose: #D46A92;
+  --ink-slate: #1E293B;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink-slate);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Soft fluid purplish-pink & golden sunset horizon aura */
+.horizon-glow {
+  background: radial-gradient(
+      ellipse 70% 55% at 15% 15%,
+      rgba(212, 106, 146, 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 85% 18%,
+      rgba(123, 75, 148, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 50% 60%,
+      rgba(229, 169, 82, 0.14),
+      transparent 75%
+    );
+}
+
+/* Subtle puzzle-piece grid overlay for previewing physical puzzles */
+.puzzle-grid-overlay {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.28) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.28) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8CBB8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D46A92;
+}
