@@ -86,7 +86,7 @@ export default async function SuccessPage({
                   sessionId
                 )}&sig=${encodeURIComponent(sig)}`;
 
-                const allPhotos = verified && digitalSlugs.length > 0 ? await fetchLivePhotos(true) : [];
+                return (
                   <div
                     key={slug}
                     className="flex items-center justify-between rounded-2xl border border-sand-deep bg-cream p-4"
