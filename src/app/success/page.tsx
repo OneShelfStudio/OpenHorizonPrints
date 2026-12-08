@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Stripe from "stripe";
 import { CheckCircle2, Download, Package, ArrowLeft } from "lucide-react";
-import { getPhotoBySlug } from "@/data/catalog";
 import { signDownloadToken } from "@/lib/downloads";
+import { fetchLivePhotos } from "@/lib/sanityCatalog";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +36,7 @@ export default async function SuccessPage({
     }
   }
 
+  const allPhotos = verified && digitalSlugs.length > 0 ? await fetchLivePhotos(true) : [];
   return (
     <main className="min-h-screen bg-cream horizon-glow px-6 py-16">
       <div className="mx-auto max-w-3xl rounded-3xl border border-sand-deep bg-white/85 p-8 shadow-xl backdrop-blur-md md:p-12">
@@ -76,7 +77,7 @@ export default async function SuccessPage({
             </h2>
             <div className="mt-4 grid gap-3">
               {digitalSlugs.map((slug) => {
-                const photo = getPhotoBySlug(slug);
+                const photo = allPhotos.find((p) => p.slug === slug);
                 if (!photo) return null;
                 const sig = signDownloadToken(slug, sessionId);
                 const href = `/api/download?slug=${encodeURIComponent(
@@ -85,7 +86,7 @@ export default async function SuccessPage({
                   sessionId
                 )}&sig=${encodeURIComponent(sig)}`;
 
-                return (
+                const allPhotos = verified && digitalSlugs.length > 0 ? await fetchLivePhotos(true) : [];
                   <div
                     key={slug}
                     className="flex items-center justify-between rounded-2xl border border-sand-deep bg-cream p-4"

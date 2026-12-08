@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { createPrintifyOrder } from "@/lib/printify";
+import { fetchLivePhotos } from "@/lib/sanityCatalog";
 
 export async function POST(req: NextRequest) {
   const secretKey = process.env.STRIPE_SECRET_KEY;
@@ -55,7 +56,8 @@ export async function POST(req: NextRequest) {
 
         if (shipping?.address) {
           const siteUrl =
-            process.env.NEXT_PUBLIC_SITE_URL || "https://openhorizonprints.com";
+            process.env.NEXT_PUBLIC_SITE_URL || "https://www.openhorizonprints.com";
+          const livePhotos = await fetchLivePhotos(true);
           await createPrintifyOrder({
             externalId: session.id,
             label: `OHP-${session.id.slice(-8)}`,
@@ -71,14 +73,20 @@ export async function POST(req: NextRequest) {
               city: shipping.address.city || "",
               zip: shipping.address.postal_code || "",
             },
-            lineItems: items.map((i) => ({
-              blueprintId: i.blueprintId,
-              printProviderId: i.printProviderId,
-              variantId: i.variantId,
-              quantity: i.quantity,
-              photoSlug: i.slug,
-              imageUrl: `${siteUrl}/images/skyline/${i.slug}.webp`,
-            })),
+            lineItems: items.map((i) => {
+              const p = livePhotos.find((x) => x.slug === i.slug);
+              const imgUrl = p?.masterFile?.startsWith("http")
+                ? p.masterFile
+                : `${siteUrl}/images/skyline/${i.slug}.webp`;
+              return {
+                blueprintId: i.blueprintId,
+                printProviderId: i.printProviderId,
+                variantId: i.variantId,
+                quantity: i.quantity,
+                photoSlug: i.slug,
+                imageUrl: imgUrl,
+              };
+            }),
           });
         }
       } catch (orderErr) {
