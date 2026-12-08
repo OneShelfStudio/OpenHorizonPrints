@@ -77,7 +77,7 @@ export async function GET() {
       <g:brand>Open Horizon Prints</g:brand>
       <g:shipping>
         <g:country>US</g:country>
-        <g:price>${(v.usShippingCents / 100).toFixed(2)} USD</g:price>
+        <g:price>0.00 USD</g:price>
       </g:shipping>
     </item>`);
   }

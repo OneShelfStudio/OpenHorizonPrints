@@ -744,8 +744,8 @@ export default function StorefrontClient({
                       <span className="font-serif text-2xl font-semibold text-slate-horizon">
                         {formatUSD(selectedVar.priceCents)}
                       </span>
-                      <span className="ml-2 text-xs text-slate-muted">
-                        + {formatUSD(selectedVar.usShippingCents)} US ship
+                      <span className="ml-2 text-xs font-medium text-[#7B4B94]">
+                        Free US shipping
                       </span>
                     </div>
                     <button
@@ -1226,7 +1226,7 @@ export default function StorefrontClient({
                   <span className="text-slate-muted">Fulfillment</span>
                   <span className="font-medium text-slate-horizon">
                     {hasPhysicalInCart
-                      ? "Printed & Shipped from USA"
+                      ? "Free US Shipping"
                       : "Instant Digital"}
                   </span>
                 </div>

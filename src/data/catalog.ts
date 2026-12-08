@@ -111,7 +111,7 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
     subtitle: "12 Skyline Photos • Printed in the USA",
     description:
       "Twelve full-bleed months of sunset horizons and coastal palms, spiral-bound on heavy stock.",
-    usFulfillmentNote: "Printed in the USA • $7.79 US shipping",
+    usFulfillmentNote: "Printed in the USA • Free US shipping",
     badge: "12-Month Edition",
     selectablePhoto: false,
     defaultPhotoSlug: "crimson-palm-horizon",
@@ -119,8 +119,8 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
       {
         id: "cal-11x8",
         label: '11" × 8.5" Matte',
-        priceCents: 2999,
-        usShippingCents: 779,
+        priceCents: 3499,
+        usShippingCents: 0,
         printifyItems: [
           {
             blueprintId: 1183,
@@ -133,8 +133,8 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
       {
         id: "cal-14x11",
         label: '14" × 11.5" Glossy',
-        priceCents: 3699,
-        usShippingCents: 829,
+        priceCents: 4299,
+        usShippingCents: 0,
         printifyItems: [
           {
             blueprintId: 1183,
@@ -152,7 +152,7 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
     subtitle: "520-Piece Puzzle + Plush Blanket • Save $15",
     description:
       "A cozy night-in set: pair any 520-piece skyline jigsaw puzzle with a matching full-bleed Sherpa or Woven Photo blanket.",
-    usFulfillmentNote: "Printed in the USA • Ships together or direct",
+    usFulfillmentNote: "Printed in the USA • Free US shipping",
     badge: "Best Gift Combo",
     selectablePhoto: true,
     defaultPhotoSlug: "twilight-pine-ember",
@@ -160,8 +160,8 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
       {
         id: "combo-sherpa",
         label: '520-pc Puzzle + 50"×60" Sherpa Blanket',
-        priceCents: 7499,
-        usShippingCents: 1039,
+        priceCents: 8499,
+        usShippingCents: 0,
         printifyItems: [
           {
             blueprintId: 1149,
@@ -180,8 +180,8 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
       {
         id: "combo-woven",
         label: '520-pc Puzzle + 60"×50" Woven Blanket',
-        priceCents: 8999,
-        usShippingCents: 1039,
+        priceCents: 9999,
+        usShippingCents: 0,
         printifyItems: [
           {
             blueprintId: 1149,
@@ -205,15 +205,15 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
     subtitle: "Plush Sublimated Microfiber-Cotton • Printed in the USA",
     description:
       "Oversized sunset beach towel printed edge-to-edge for coastal getaways and pool days.",
-    usFulfillmentNote: "Printed in the USA • $8.79 US shipping",
+    usFulfillmentNote: "Printed in the USA • Free US shipping",
     selectablePhoto: true,
     defaultPhotoSlug: "ocean-horizon-gold",
     variants: [
       {
         id: "towel-30x60",
         label: '30" × 60" Classic',
-        priceCents: 3499,
-        usShippingCents: 879,
+        priceCents: 4299,
+        usShippingCents: 0,
         printifyItems: [
           {
             blueprintId: 352,
@@ -226,8 +226,8 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
       {
         id: "towel-36x72",
         label: '36" × 72" Oversized',
-        priceCents: 4299,
-        usShippingCents: 879,
+        priceCents: 4999,
+        usShippingCents: 0,
         printifyItems: [
           {
             blueprintId: 352,
@@ -245,15 +245,15 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
     subtitle: '4.25" × 5.5" Matte Cards + Envelopes • Printed in the USA',
     description:
       "Heavyweight matte note cards blank inside for thank-yous, birthdays, or framing.",
-    usFulfillmentNote: "Printed in the USA • $8.99 US shipping",
+    usFulfillmentNote: "Printed in the USA • Free US shipping",
     selectablePhoto: true,
     defaultPhotoSlug: "ember-sky-mackerel-clouds",
     variants: [
       {
         id: "cards-8",
         label: "Set of 8 Cards",
-        priceCents: 1999,
-        usShippingCents: 899,
+        priceCents: 2699,
+        usShippingCents: 0,
         printifyItems: [
           {
             blueprintId: 819,
@@ -266,8 +266,8 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
       {
         id: "cards-16",
         label: "Set of 16 Cards",
-        priceCents: 2999,
-        usShippingCents: 969,
+        priceCents: 3699,
+        usShippingCents: 0,
         printifyItems: [
           {
             blueprintId: 819,
@@ -280,8 +280,8 @@ export const LIFESTYLE_PRODUCTS: LifestyleProduct[] = [
       {
         id: "cards-24",
         label: "Set of 24 Cards",
-        priceCents: 3799,
-        usShippingCents: 969,
+        priceCents: 4499,
+        usShippingCents: 0,
         printifyItems: [
           {
             blueprintId: 819,
