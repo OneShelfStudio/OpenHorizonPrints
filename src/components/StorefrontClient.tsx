@@ -1017,10 +1017,26 @@ export default function StorefrontClient({
               </p>
             </div>
 
-            <p className="border-t border-sand-deep pt-4 text-[11px] text-slate-muted">
-              © {new Date().getFullYear()} Open Horizon Prints • Owned by Alaina
-              Bedisee • Built by Digital Dads LLC.
-            </p>
+            <div className="border-t border-sand-deep pt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-muted">
+              <span>
+                © {new Date().getFullYear()} Open Horizon Prints • Owned by
+                Alaina Bedisee • Built by Digital Dads LLC.
+              </span>
+              <div className="flex items-center gap-3">
+                <a
+                  href="/return-policy"
+                  className="underline decoration-[#7B4B94]/40 hover:text-[#7B4B94]"
+                >
+                  Shipping &amp; Returns
+                </a>
+                <a
+                  href="/privacy"
+                  className="underline decoration-[#7B4B94]/40 hover:text-[#7B4B94]"
+                >
+                  Privacy
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
