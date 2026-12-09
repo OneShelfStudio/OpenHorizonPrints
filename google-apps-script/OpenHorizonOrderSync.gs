@@ -63,12 +63,6 @@ function syncOpenHorizonOrders() {
     var o = orders[j];
     if (existingIds[o.id]) continue;
 
-    var emailSent = "No";
-    if (o.customerEmail) {
-      sendCustomerOrderEmail(o, siteUrl);
-      emailSent = "Sent " + new Date().toISOString();
-    }
-
     sheet.appendRow([
       o.id,
       o.createdAt,
@@ -78,7 +72,7 @@ function syncOpenHorizonOrders() {
       o.hasPhysical ? "Yes" : "No",
       o.digitalSlugs || "",
       o.status,
-      emailSent,
+      "Sent via Resend",
     ]);
   }
 }
