@@ -1097,7 +1097,7 @@ export default function StorefrontClient({
                 © {new Date().getFullYear()} Open Horizon Prints • Owned by
                 Alaina Bedisee • Built by Digital Dads LLC.
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="/return-policy"
                   className="underline decoration-[#7B4B94]/40 hover:text-[#7B4B94]"
@@ -1109,6 +1109,14 @@ export default function StorefrontClient({
                   className="underline decoration-[#7B4B94]/40 hover:text-[#7B4B94]"
                 >
                   Privacy
+                </a>
+                <a
+                  href="https://www.evermarkprints.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#7B4B94]/40 hover:text-[#7B4B94]"
+                >
+                  Evermark Prints
                 </a>
               </div>
             </div>
