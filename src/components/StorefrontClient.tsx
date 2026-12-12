@@ -135,6 +135,35 @@ export default function StorefrontClient({
   const [checkingOut, setCheckingOut] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
+  const [subEmail, setSubEmail] = useState("");
+  const [subStatus, setSubStatus] = useState<string | null>(null);
+  const [submittingSub, setSubmittingSub] = useState(false);
+
+  async function handleSubscribe(e: React.FormEvent) {
+    e.preventDefault();
+    if (!subEmail.trim()) return;
+    setSubmittingSub(true);
+    setSubStatus(null);
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: subEmail.trim() }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setSubStatus(data.error || "Unable to send right now.");
+      } else {
+        setSubEmail("");
+        setSubStatus("Sent! Check your inbox for your free sunset wallpaper.");
+      }
+    } catch {
+      setSubStatus("Unable to send right now.");
+    } finally {
+      setSubmittingSub(false);
+    }
+  }
+
   const findPhoto = (slug: string) =>
     catalogPhotos.find((p) => p.slug === slug) || SKYLINE_PHOTOS[0];
 
@@ -644,9 +673,12 @@ export default function StorefrontClient({
 
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-serif text-lg font-semibold text-slate-horizon">
+                  <a
+                    href={`/puzzles/${photo.slug}`}
+                    className="font-serif text-lg font-semibold text-slate-horizon hover:text-[#7B4B94] transition"
+                  >
                     {photo.title}
-                  </h3>
+                  </a>
                   <div className="flex shrink-0 gap-1 pt-1.5">
                     {photo.palette.map((hex) => (
                       <span
@@ -926,6 +958,49 @@ export default function StorefrontClient({
       </section>
 
       <WaveDivider fill="#FAF7F2" />
+
+      {/* Free Sunset Wallpaper Email Capture */}
+      <section className="mx-auto max-w-4xl px-5 pt-10 md:px-8">
+        <form
+          onSubmit={handleSubscribe}
+          className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-sand-deep bg-white p-6 shadow-sm sm:flex-row sm:items-center md:p-8"
+        >
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#7B4B94]">
+              Free Sunset Wallpaper
+            </span>
+            <h2 className="mt-1 font-serif text-xl font-semibold text-slate-horizon">
+              Get a free high-res sunset phone wallpaper
+            </h2>
+            <p className="mt-1 text-xs text-slate-muted">
+              Enter your email and we will send you our Crimson Palm Horizon
+              wallpaper right away.
+            </p>
+            {subStatus && (
+              <p className="mt-2 text-xs font-medium text-[#7B4B94]">
+                {subStatus}
+              </p>
+            )}
+          </div>
+          <div className="flex w-full gap-2 sm:w-auto">
+            <input
+              type="email"
+              required
+              value={subEmail}
+              onChange={(e) => setSubEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full rounded-full border border-sand-deep bg-cream px-4 py-2.5 text-xs text-slate-horizon focus:border-[#7B4B94] focus:outline-none sm:w-56"
+            />
+            <button
+              type="submit"
+              disabled={submittingSub}
+              className="shrink-0 whitespace-nowrap rounded-full bg-[#7B4B94] px-5 py-2.5 text-xs font-semibold text-white transition hover:opacity-95 disabled:opacity-60"
+            >
+              {submittingSub ? "Sending..." : "Send Free"}
+            </button>
+          </div>
+        </form>
+      </section>
 
       {/* Our Story & Ownership Section */}
       <section id="story" className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">

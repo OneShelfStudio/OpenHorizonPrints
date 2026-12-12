@@ -33,7 +33,7 @@ export async function GET() {
       <g:id>puzzle-${esc(photo.slug)}-520</g:id>
       <g:title>${esc(`${photo.title} 520-Piece Jigsaw Puzzle (${photo.location})`)}</g:title>
       <g:description>${esc(`${photo.subtitle}. Photographed in ${photo.location}. Printed in the USA on satin chipboard.`)}</g:description>
-      <g:link>${baseUrl}/#catalog</g:link>
+      <g:link>${baseUrl}/puzzles/${esc(photo.slug)}</g:link>
       <g:image_link>${esc(imgUrl)}</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
@@ -51,7 +51,7 @@ export async function GET() {
       <g:id>digital-${esc(photo.slug)}</g:id>
       <g:title>${esc(`${photo.title} High-Res Digital Print (${photo.location})`)}</g:title>
       <g:description>${esc(`Instant 300-DPI digital print download (${photo.dimensions}). Photographed in ${photo.location}.`)}</g:description>
-      <g:link>${baseUrl}/#catalog</g:link>
+      <g:link>${baseUrl}/puzzles/${esc(photo.slug)}</g:link>
       <g:image_link>${esc(imgUrl)}</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
