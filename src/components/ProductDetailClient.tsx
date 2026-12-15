@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,6 +34,11 @@ export default function ProductDetailClient({
   const [error, setError] = useState<string | null>(null);
 
   async function handleBuyNow() {
+    track("begin_checkout", {
+      slug: photo.slug,
+      format,
+      tier: format === "puzzle" ? selectedTier : "digital",
+    });
     setLoading(true);
     setError(null);
     try {

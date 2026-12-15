@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { track } from "@vercel/analytics";
 import {
   ShoppingBag,
   Sparkles,
@@ -154,6 +155,7 @@ export default function StorefrontClient({
       if (!res.ok || !data.ok) {
         setSubStatus(data.error || "Unable to send right now.");
       } else {
+        track("wallpaper_signup", { source: "free-wallpaper" });
         setSubEmail("");
         setSubStatus("Sent! Check your inbox for your free sunset wallpaper.");
       }
@@ -190,6 +192,12 @@ export default function StorefrontClient({
 
   function addPuzzleToCart(photo: SkylinePhoto, tierId: PuzzleTier["id"]) {
     const tier = PUZZLE_TIERS.find((t) => t.id === tierId) ?? PUZZLE_TIERS[1];
+    track("add_to_cart", {
+      kind: "puzzle",
+      slug: photo.slug,
+      tier: tier.id,
+      priceCents: tier.priceCents,
+    });
     const key = `puzzle:${photo.slug}:${tier.id}`;
     setCart((prev) => {
       const existing = prev.find((i) => i.key === key);
@@ -223,6 +231,12 @@ export default function StorefrontClient({
       product.variants.find((v) => v.id === variantId) || product.variants[0];
     const slug = lifestylePhotoMap[product.id] || product.defaultPhotoSlug;
     const photo = findPhoto(slug);
+    track("add_to_cart", {
+      kind: "lifestyle",
+      productId: product.id,
+      variantId: variant.id,
+      priceCents: variant.priceCents,
+    });
 
     const key = `lifestyle:${product.id}:${variant.id}:${photo.slug}`;
     setCart((prev) => {
@@ -254,6 +268,11 @@ export default function StorefrontClient({
   }
 
   function addDigitalToCart(photo: SkylinePhoto) {
+    track("add_to_cart", {
+      kind: "digital",
+      slug: photo.slug,
+      priceCents: DIGITAL_PRINT_PRICE_CENTS,
+    });
     const key = `digital:${photo.slug}`;
     setCart((prev) => {
       const existing = prev.find((i) => i.key === key);
@@ -275,6 +294,11 @@ export default function StorefrontClient({
   }
 
   function addBundleToCart(bundle: DigitalBundle) {
+    track("add_to_cart", {
+      kind: "bundle",
+      bundleId: bundle.id,
+      priceCents: bundle.priceCents,
+    });
     const coverPhoto = findPhoto(bundle.photoSlugs[0] || "crimson-palm-horizon");
     const key = `bundle:${bundle.id}`;
     setCart((prev) => {
@@ -311,6 +335,10 @@ export default function StorefrontClient({
 
   async function handleCheckout() {
     if (cart.length === 0) return;
+    track("begin_checkout", {
+      items: cartCount,
+      subtotalCents: cartSubtotal,
+    });
     setCheckingOut(true);
     setCheckoutError(null);
     try {
@@ -650,6 +678,7 @@ export default function StorefrontClient({
             >
               <div
                 onClick={() => {
+                  track("open_puzzle", { slug: photo.slug, location: photo.location });
                   setActivePhoto(photo);
                   setModalFormat("puzzle");
                 }}
